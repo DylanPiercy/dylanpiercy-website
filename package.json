@@ -1,0 +1,11 @@
+{
+  "name": "dylanpiercy-website",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "prepare": "npm run build && node scripts/prepare-site.mjs",
+    "serve": "npm run build && firebase emulators:start --only hosting --project demo-dylanpiercy",
+    "deploy": "npm run build && node scripts/prepare-site.mjs --require-project && firebase deploy --only hosting"
+  }
+}
